@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Twinkle Wire - For You, With Love</title>
+  <meta
+    name="description"
+    content="Gelang cantik mulai dari Rp 15.000. Pesan mudah lewat WhatsApp hanya di Twinkle Wire."
+  />
+  <link rel="icon" href="images/logo-twinklewire.png" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="navbar-slot"></div>
+
+  <div class="pt-konten">
+    <section class="hero-band frame-penuh">
+      <div class="container hero-grid">
+        <div class="hero-teks">
+          <span class="badge">GELANG CANTIK • MULAI RP 15.000</span>
+          <h1>For You, With Love</h1>
+          <div class="hero-deskripsi">
+            <p class="hero-deskripsi-utama">
+              Gelang manis dengan sentuhan warna <strong>merah apel</strong> dan
+              <strong>hijau sage</strong>, dibuat untuk melengkapi harimu.
+            </p>
+            <p class="hero-deskripsi-ajakan">Pilih favoritmu, lalu pesan mudah lewat WhatsApp.</p>
+          </div>
+          <div class="hero-aksi">
+            <a href="#produk" class="btn btn-primary">Lihat Gelang →</a>
+            <a href="#" id="link-wa-hero" target="_blank" rel="noopener noreferrer" class="btn btn-outline">
+              Chat WhatsApp
+            </a>
+          </div>
+        </div>
+        <div class="hero-logo">
+          <img src="images/logo-twinklewire.png" alt="Logo Twinkle Wire - For You, With Love" />
+        </div>
+      </div>
+    </section>
+
+    <section class="frame-produk" id="produk">
+      <div class="container">
+        <div class="section-judul section-judul-tengah">
+          <h2>Katalog Produk</h2>
+          <p>Pilih gelang yang sudah jadi, atau buat versi custom-mu sendiri.</p>
+        </div>
+        <div class="grid-produk katalog" id="grid-produk"></div>
+      </div>
+    </section>
+
+    <section class="container">
+      <div class="reveal">
+        <div class="fitur-bar">
+          <div class="fitur-item">
+            <span>💬</span>
+            <div>
+              <strong>Pesan via WhatsApp</strong>
+              <span>Chat langsung dengan penjual</span>
+            </div>
+          </div>
+          <div class="fitur-item">
+            <span>💸</span>
+            <div>
+              <strong>Harga Bersahabat</strong>
+              <span>Mulai dari Rp 15.000</span>
+            </div>
+          </div>
+          <div class="fitur-item">
+            <span>🎀</span>
+            <div>
+              <strong>Cocok untuk Hadiah</strong>
+              <span>For You, With Love</span>
+            </div>
+          </div>
+          <div class="fitur-item">
+            <span>🤝</span>
+            <div>
+              <strong>Konfirmasi Mudah</strong>
+              <span>Bayar &amp; kirim diatur lewat chat</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div id="footer-slot"></div>
+  </div>
+
+  <script src="data.js"></script>
+  <script src="script.js"></script>
+  <script>
+    document.getElementById("link-wa-hero").href = linkWhatsApp(
+      "Halo Twinkle Wire, saya ingin bertanya-tanya sebelum memesan produk."
+    );
+
+    const grid = document.getElementById("grid-produk");
+    grid.innerHTML = daftarProduk
+      .map(
+        (produk, index) => `
+        <div class="reveal" data-delay="${(index * 0.12).toFixed(2)}">
+          <div class="kartu-produk">
+            <a href="produk/${produk.slug}.html">
+              <div class="kartu-produk-gambar" style="position: relative">
+                ${produk.custom ? '<span class="label-custom">Custom</span>' : ""}
+                <img src="${produk.gambar[0]}" alt="${produk.nama}" loading="lazy" />
+              </div>
+            </a>
+            <div class="kartu-produk-info">
+              <h3>${produk.nama}</h3>
+              ${renderRating(produk.slug)}
+              <div class="harga">
+                ${
+                  produk.mulaiDari
+                    ? '<span style="font-size:12px; font-weight:500; color: var(--teks-abu)">Mulai dari </span>'
+                    : ""
+                }
+                ${formatRupiah(produk.harga)}
+              </div>
+              <a href="produk/${produk.slug}.html" class="btn btn-outline btn-block">Lihat Detail</a>
+            </div>
+          </div>
+        </div>
+      `
+      )
+      .join("");
+
+    initHalaman("");
+  </script>
+</body>
+</html>
